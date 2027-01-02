@@ -3,7 +3,6 @@
 .venv
 config
 config.toml
-AGENTS.local.md
 .envrc.local
 .claude
 .coverage

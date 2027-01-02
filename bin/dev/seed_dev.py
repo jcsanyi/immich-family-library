@@ -199,7 +199,7 @@ async def reset(accounts: Accounts) -> None:
 async def main(config_path: Path, do_reset: bool) -> int:
     password = os.environ.get("IFL_DEV_PASSWORD")
     if not password:
-        log.error("set IFL_DEV_PASSWORD (DEV_PASSWORD from accounts.env on the dev server)")
+        log.error("set IFL_DEV_PASSWORD to the password the dev accounts share")
         return 2
     accounts, dropbox_album = await login_all(config_path, password)
     try:
