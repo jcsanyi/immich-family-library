@@ -454,7 +454,7 @@ COMMANDS = {
 async def main(args) -> int:
     password = os.environ.get("IFL_DEV_PASSWORD")
     if not password:
-        log.error("set IFL_DEV_PASSWORD (DEV_PASSWORD from accounts.env on the dev server)")
+        log.error("set IFL_DEV_PASSWORD to the password the dev accounts share")
         return 2
     accounts, dropbox = await login_all(args.config, password)
     try:

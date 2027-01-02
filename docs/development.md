@@ -13,15 +13,13 @@ You need `uv` (https://docs.astral.sh/uv/). It installs the Python version in
 2. Copy `config.example.toml` to `config.toml` and fill in the URL and the
    keys of the dev instance. Delete the `lock_path` line: its value is for the
    container, and the default is correct for a checkout. `config.toml` is
-   gitignored. `AGENTS.local.md`
-   says where the keys live.
+   gitignored.
 3. Run `uv run ifl show-config` to check the config. Then run
    `uv run ifl observe` for a read-only pass. Both read `config.toml` in the
    current directory. [cli.md](cli.md) describes each command.
 
 The local checkout talks to the dev instance over the network. Never point it
-at production. The daemon runs on the dev host, not on your machine. See "The
-dev instance" below.
+at production. See "The dev instance" below.
 
 With [direnv](https://direnv.net/) installed, the committed `.envrc` does the
 sync for you when you enter the directory, and puts `.venv/bin` and `bin/` on
@@ -397,31 +395,18 @@ URLs, because Docker Hub shows the page away from the repository.
 
 ## The dev instance
 
-Testing happens on a separate Immich instance, never on production.
-Use `AGENTS.local.md` (which is gitignored) to describe the dev instance this
-project uses: its URL, host, accounts, where the keys live, and how to deploy
-to it.
+Testing happens on a separate Immich instance, never on production. The scripts
+below need this setup:
 
-What is true of any dev instance for this project:
+- An admin account, a family account, and the member accounts alice, bob and
+  carol. All five have the same password, which the scripts read from
+  `IFL_DEV_PASSWORD`.
+- A config file with the URL of the instance and the keys of the accounts. See
+  "Local setup" above.
 
-- It has an admin account, a family account, and the member accounts alice,
-  bob, and carol. One shared password works for all of them in the web UI.
-  The scripts below read it from `IFL_DEV_PASSWORD`.
-- Keys and the password are never in the repo. The service reads the keys from
-  `config.toml` in the checkout, which is gitignored. To rebuild it, copy
-  `config.example.toml` and fill in the keys.
-- The webhook token lives only in the two config files, the local one and the
-  one on the dev host. They must agree. If they differ, `observe` reports every
-  member's workflow as needing a fix.
-- On the dev host the service runs only as the container. `ifl daemon` is the
-  container's default command. For a one-off command next to it, use
-  `docker compose run --rm ifl observe` (or `process`, `show-config`, ...).
-  The daemon holds the run lock, so a one-off command that writes to Immich
-  exits 3 beside it. `observe` is fine.
-  `docker compose logs --no-log-prefix --since 5m` shows the daemon's log.
-- The dev config has a `[webhook]` section that points at
-  `http://ifl:8080/webhook/asset-created`. The daemon's first pass creates the
-  per-member Immich workflows.
+To test the daemon and the webhook, run the service as a container beside the
+dev instance, as [deployment.md](deployment.md) describes. Build the image from
+your branch.
 
 ### The scripts
 
@@ -482,14 +467,14 @@ It logs in with the password and brings every key up to the sets in
 
 ## Verifying on the dev instance
 
-Anything that deletes gets verified by hand before it runs automatically.
-Each action landed as a CLI command first. It was run by hand against the dev
-instance, with a scenario set up as a user does. The result was checked from
-each account's point of view through the API. `immich-notes.md` keeps what
-those runs established. Keep that habit for anything that deletes.
+Verify anything that deletes by hand before it runs automatically. Add the
+action as a CLI command first. Set up a scenario as a user does, and run the
+command against the dev instance. Then check the result from each account's
+point of view through the API. If the run shows something about Immich that the
+service relies on, record it in `immich-notes.md`.
 
 ## Branches
 
-`main` is reviewed code. Each change lives on its own feature branch, which is
-what the dev container deploys for testing. A branch squash-merges into
-`main` once it has been reviewed and run on the dev instance.
+`main` is reviewed code. Each change lives on its own feature branch. A branch
+squash-merges into `main` once it has been reviewed and run on the dev
+instance.
