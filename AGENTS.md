@@ -4,8 +4,8 @@
 
 Before you do anything, read `README.md` and `docs/how-it-works.md` in full to
 ensure you understand what the system does and how it works. Before you make
-changes, read `docs/development.md` in full. It says how the code is laid out,
-how to test, and which writing style each doc follows.
+changes, read `docs/development.md` in full. It says how the code is laid out
+and how to test.
 
 When any part of the design changes, update the relevant doc at the same
 time, so the docs never disagree with the code. If the code and the docs
@@ -26,14 +26,8 @@ uses. If it is missing, ask the user for it before you touch the dev instance.
 
 ## Commits and branches
 
-Do not add AI agent attribution to anything. This applies to commits (no
-`Co-Authored-By` lines and no session trailers), pull request titles and
-descriptions, issues, comments, and docs. The user owns all code in this
-repository.
-
 `main` is reviewed code and accepts changes only through a pull request.
-Every change happens on its own feature branch, cut from `main`. Name the
-branch for the change, for example `webhook-retries`.
+Every change happens on its own feature branch, cut from `main`.
 
 When the user says to commit, do all of this:
 
@@ -49,34 +43,6 @@ it.
 Keep instance-specific values (hostnames, emails, network names) out of
 tracked files. This is a public project. Examples use example.com.
 
-Once a change has been completed and tested, the user will request that you
-create a PR for merging the changes to `main`. "Issues and pull requests"
-below says what the description holds. For a squash-merged PR, the
-title will become the commit message, so keep it short and assume it will be
-displayed alongside a link to the PR details themselves. Occasionally, the
-user may ask to set up the PR for a rebase merge instead. In that case,
-propose a logical order for the final commits, and offer to rebase the branch
-to set it up.
-
-## Issues and pull requests
-
-Keep them short. A reader must be able to learn what to do and why it
-matters, and no more.
-
-An issue says what is wrong or missing, why it matters, and what a fix looks
-like if that is known. Aim for less than 200 words, unless the issue must
-explain something that the reader cannot get from the code. Examples are
-behaviour of Immich that is not confirmed, and a failure that makes sense
-only when its steps are given. Do not explain how the code works now: the
-reader will read the code. Do not list the steps of the work or a test plan,
-unless a step is one that a person would get wrong.
-
-A pull request description says why the change was made and what a person
-will see that is different. Aim for less than 400 words. Do not retell how
-the branch got to its final form. That is in the commits. Detail that a later
-reader needs belongs in `docs/`, and the description points to it.
-
-A comment that records a decision can be as long as the decision needs.
-
-Use a heading only when the text has parts that a reader would look for
-separately.
+Pull requests are squash-merged, and the title becomes the commit message.
+Keep the title short, and assume that it is shown next to a link to the pull
+request.

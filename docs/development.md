@@ -492,35 +492,4 @@ those runs established. Keep that habit for anything that deletes.
 
 `main` is reviewed code. Each change lives on its own feature branch, which is
 what the dev container deploys for testing. A branch squash-merges into
-`main` once it has been reviewed and run on the dev instance. Commits, pull
-requests, issues and comments carry no tool attribution.
-
-## Writing style
-
-The docs use the plain-english plugin for Claude Code
-(https://github.com/b1rdmania/claude-plain-english-skill). The plugin has two
-skills. Each part of the docs uses one of them:
-
-- `plain-english`:
-  - `how-it-works.md`
-  - `for-members.md`
-  - the opening of `README.md`
-  - `CHANGELOG.md`, except for any upgrade notes
-  - the opening of `DOCKER.md`
-- `simple-english`:
-  - `cli.md`
-  - `configuration.md`
-  - `deployment.md`
-  - `immich-notes.md`
-  - this file
-  - the rest of `README.md`
-  - `AGENTS.md`
-  - the upgrade notes in `CHANGELOG.md`
-  - the rest of `DOCKER.md`
-
-The docs use Canadian spelling, for example "behaviour" and "colour". This
-replaces the spelling rule of the `simple-english` skill.
-
-You can write a doc without the plugin. When the style of a doc is wrong,
-write the doc again with its skill. Do not patch it. Then compare the result
-with the old text claim by claim, so that no fact is lost.
+`main` once it has been reviewed and run on the dev instance.
